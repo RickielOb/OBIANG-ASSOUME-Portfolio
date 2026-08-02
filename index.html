@@ -8,6 +8,10 @@
     <meta name="description"
         content="Portfolio de Obiang Assoume Michel Rickiel — Technicien en informatique Réseau &amp; Télécommunication. Réseaux, systèmes, cloud AWS et développement web.">
 
+    <!-- La photo du héro est chargée en priorité, le reste suit -->
+    <link rel="preload" as="image" href="img/profil.jpg" fetchpriority="high">
+    <link rel="preconnect" href="https://meteo-site-web.s3.eu-north-1.amazonaws.com">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -103,7 +107,8 @@
 
             <div class="hero-photo-col reveal" data-delay="150">
                 <div class="hero-photo">
-                    <img src="img/Rickiel%20Ob.jpg" alt="OBIANG ASSOUME Michel Rickiel" width="600" height="800">
+                    <img src="img/profil.jpg" alt="OBIANG ASSOUME Michel Rickiel" width="900" height="1200"
+                        fetchpriority="high" decoding="async">
                 </div>
                 <div class="hero-badge">
                     <span class="hero-badge-dot"></span>

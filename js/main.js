@@ -10,13 +10,23 @@
     var CONTACT_EMAIL = 'obiangrickiel7@gmail.com';
 
     /* ----- Préchargeur ------------------------------------------------- */
-    window.addEventListener('load', function () {
+    // On masque dès que le HTML est prêt : inutile d'attendre le
+    // téléchargement de toutes les images, qui bloquait l'affichage.
+    function hidePreloader() {
         var preloader = document.getElementById('preloader');
-        if (preloader) {
-            preloader.classList.add('hidden');
-            setTimeout(function () { preloader.remove(); }, 600);
-        }
-    });
+        if (!preloader) { return; }
+        preloader.classList.add('hidden');
+        setTimeout(function () { preloader.remove(); }, 500);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hidePreloader);
+    } else {
+        hidePreloader();
+    }
+
+    // Filet de sécurité si un évènement venait à manquer
+    setTimeout(hidePreloader, 2000);
 
     /* ----- Menu mobile -------------------------------------------------- */
     var navToggle = document.getElementById('navToggle');
