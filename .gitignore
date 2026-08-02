@@ -1,0 +1,7 @@
+# Configuration locale de l'outillage
+.claude/
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
